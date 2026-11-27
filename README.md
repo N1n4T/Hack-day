@@ -2,13 +2,14 @@
 
 An iPhone app for keeping track of craft supplies: what you own, where it's kept, and what you need.
 
-This first slice imports a timholtz.com inventory email and lets you browse and search it:
+So far the app imports a timholtz.com inventory email, lets you browse and search it, and lets you set up storage and put things away:
 
 - **Stash** tab: search by name, code, brand or theme; browse by category; switch between an image grid and rows.
 - **Item page**: image, name, where it's kept, quantity, details and a link to the product page.
 - **Add** tab: Tim Holtz import from the `.eml` file.
 - **To do** tab: items that need a location or a details check.
-- **Storage** tab: placeholder for the next slice.
+- **Storage** tab: rooms, then furniture built in one go (e.g. a wardrobe with 4 shelves of 3 boxes and 4 drawers), each place with a label code such as `CR-W1-S2-B3`. Open any container to see what's there or put items away.
+- **Put away or move**: from a container, tick items from Needs a location; from an item's page, move some or all of it elsewhere.
 
 Images are web links, not copies, so they need a connection to show.
 

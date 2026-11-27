@@ -4,6 +4,7 @@ import SwiftData
 /// Item page: image, name and where it's kept at the top, then details.
 struct ItemDetailView: View {
     @Bindable var item: Item
+    @State private var moving = false
 
     var body: some View {
         List {
@@ -26,8 +27,20 @@ struct ItemDetailView: View {
                         .foregroundStyle(.orange)
                 } else {
                     ForEach(item.stockLines) { line in
-                        LabeledContent(line.location?.path ?? "Unknown place", value: "× \(line.quantity)")
+                        LabeledContent {
+                            Text("× \(line.quantity)")
+                        } label: {
+                            Text(line.location?.path ?? "Unknown place")
+                            Text(line.location?.code ?? "")
+                                .font(.caption.monospaced())
+                        }
                     }
+                }
+                Button {
+                    moving = true
+                } label: {
+                    Label(item.stockLines.isEmpty ? "Put away" : "Move",
+                          systemImage: "arrow.right.square")
                 }
                 Stepper("Quantity: \(item.quantity)", value: $item.quantity, in: 0...999)
             }
@@ -57,5 +70,8 @@ struct ItemDetailView: View {
         }
         .navigationTitle(item.name)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $moving) {
+            MoveItemView(item: item)
+        }
     }
 }

@@ -1,20 +1,6 @@
 import SwiftUI
 import SwiftData
 
-/// Storage tab. The location tree and furniture builder come in a later slice.
-struct StorageView: View {
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView {
-                Label("Storage is coming next", systemImage: "archivebox")
-            } description: {
-                Text("You'll build rooms, furniture and containers here, then put items away a container at a time.")
-            }
-            .navigationTitle("Storage")
-        }
-    }
-}
-
 /// To do tab: lists of items that need something from you.
 struct ToDoView: View {
     @Query(sort: \Item.name) private var items: [Item]
