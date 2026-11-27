@@ -17,14 +17,7 @@ Images are web links, not copies, so they need a connection to show.
 
 You need Xcode, from the Mac App Store. Open it once after installing so it can finish setting up.
 
-1. **Get the code.** In Terminal:
-
-   ```sh
-   cd ~/Documents
-   git clone https://github.com/n1n4t/hack-day.git
-   cd hack-day
-   git checkout claude/sharp-hamilton-ugp0k2
-   ```
+1. **Get the code with GitHub Desktop** (free, from desktop.github.com). Sign in to GitHub, then File > Clone Repository, pick `N1n4T/Hack-day` and click Clone. Then use the Current Branch menu at the top to switch to `claude/sharp-hamilton-ugp0k2`.
 
 2. **Create the Xcode project.** In Xcode: File > New > Project > iOS > App, then Next.
    - Product Name: `CraftStash`
@@ -48,11 +41,4 @@ You need Xcode, from the Mac App Store. Open it once after installing so it can 
 
 ## Getting updates
 
-When new code has been pushed, in Terminal:
-
-```sh
-cd ~/Documents/hack-day
-git pull
-```
-
-Then press Run again in Xcode.
+In GitHub Desktop, click **Fetch origin**, then **Pull origin**. Then press Run again in Xcode.
