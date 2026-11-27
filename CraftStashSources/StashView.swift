@@ -40,7 +40,7 @@ enum ItemSearch {
         guard !words.isEmpty else { return items }
         return items.filter { item in
             let haystack = ([item.name, item.productCode, item.brand, item.productLine,
-                             item.category, item.type] + item.themes)
+                             item.category, item.typeName] + item.themes)
                 .joined(separator: " ")
                 .lowercased()
             return words.allSatisfy { haystack.contains($0) }
@@ -74,7 +74,7 @@ struct CategoryTiles: View {
                         }
                         .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
                         .padding(12)
-                        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
+                        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
                     }
                     .buttonStyle(.plain)
                     .opacity(count == 0 ? 0.5 : 1)
@@ -99,7 +99,7 @@ struct CategoryResultsView: View {
     }
 
     private var filtered: [Item] {
-        let byType = selectedType.map { type in items.filter { $0.type == type } } ?? items
+        let byType = selectedType.map { type in items.filter { $0.typeName == type } } ?? items
         return ItemSearch.filter(byType, text: searchText)
     }
 

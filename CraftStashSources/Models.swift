@@ -8,7 +8,7 @@ final class Item {
     var brand: String
     var productLine: String
     var category: String
-    var type: String
+    var typeName: String
     var productCode: String
     var colourName: String?
     var colourFamily: String?
@@ -32,7 +32,7 @@ final class Item {
         brand: String,
         productLine: String,
         category: String,
-        type: String,
+        typeName: String,
         productCode: String,
         themes: [String] = [],
         imageURL: String? = nil,
@@ -45,7 +45,7 @@ final class Item {
         self.brand = brand
         self.productLine = productLine
         self.category = category
-        self.type = type
+        self.typeName = typeName
         self.productCode = productCode
         self.themes = themes
         self.imageURL = imageURL
@@ -60,9 +60,9 @@ final class Item {
 
     /// Key used to avoid importing the same product twice.
     /// Code alone is not enough: colours in a set share the set's code.
-    var matchKey: String { Item.matchKey(code: productCode, name: name) }
+    var matchKey: String { Item.makeMatchKey(code: productCode, name: name) }
 
-    static func matchKey(code: String, name: String) -> String {
+    static func makeMatchKey(code: String, name: String) -> String {
         code.lowercased() + "|" + name.lowercased()
     }
 }

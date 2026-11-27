@@ -33,7 +33,7 @@ struct ItemDetailView: View {
             }
 
             Section("Details") {
-                LabeledContent("Category", value: "\(item.category) › \(item.type)")
+                LabeledContent("Category", value: "\(item.category) › \(item.typeName)")
                 if !item.productCode.isEmpty {
                     LabeledContent("Product code", value: item.productCode)
                 }

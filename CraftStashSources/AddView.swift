@@ -54,7 +54,7 @@ struct TimHoltzImportView: View {
         let keys = existingKeys
         var seen = Set<String>()
         return products.filter { p in
-            let key = Item.matchKey(code: p.code, name: p.name)
+            let key = Item.makeMatchKey(code: p.code, name: p.name)
             guard !keys.contains(key), !seen.contains(key) else { return false }
             seen.insert(key)
             return true
@@ -204,7 +204,7 @@ struct TimHoltzImportView: View {
                 brand: mapped.brand,
                 productLine: mapped.productLine,
                 category: mapped.category,
-                type: mapped.type,
+                typeName: mapped.type,
                 productCode: p.code,
                 themes: ThemeSuggester.suggest(for: p.name),
                 imageURL: p.imageURL,
